@@ -1,0 +1,64 @@
+---
+// El mapa del sistema en dos formatos (ancho y móvil), dibujados a partir de las mismas cinco líneas.
+// Si cambian los trazados del ancho, hay que cambiar también los `offset-path` de global.css.
+const lineas = ['a', 'b', 'c', 'd', 'e'].map((color, i) => {
+  const y = 70 + i * 75
+  const llegadaY = 196 + i * 12
+  const x = 30 + i * 75
+  const llegadaX = 156 + i * 12
+  return {
+    color,
+    nodo: i + 1,
+    y,
+    ancho: `M40 ${y}H${600 - Math.abs(llegadaY - y)}L600 ${llegadaY}H650`,
+    x,
+    movil: `M${x} 60V${220 - Math.abs(llegadaX - x)}L${llegadaX} 220V250`,
+  }
+})
+---
+
+<svg class="wide" viewBox="0 0 1180 400" role="img" aria-labelledby="mapa-ancho">
+  <title id="mapa-ancho">Mapa del sistema: cinco nodos envían sus métricas al servidor central, que las guarda en InfluxDB y también las pasa en vivo a la API; el panel web muestra ambas.</title>
+  <path class="v k w" d="M676 232L746 302H944L1014 232H1030" />
+  <path class="v k" d="M676 220H1150" />
+  {lineas.map((l) => <path class={`v ${l.color}`} d={l.ancho} />)}
+  {lineas.map((l) => (
+    <Fragment>
+      <circle class="p" cx="40" cy={l.y} r="9" />
+      <text class="n" x="62" y={l.y - 16}>Nodo {l.nodo}</text>
+    </Fragment>
+  ))}
+  {lineas.map((l) => <circle class={`t t${l.color}`} r="5" />)}
+  <rect class="p" x="640" y="180" width="36" height="80" rx="18" />
+  <text class="n" x="658" y="156" text-anchor="middle">Servidor central</text>
+  <circle class="p" cx="845" cy="220" r="9" />
+  <text class="n" x="845" y="190" text-anchor="middle">InfluxDB</text>
+  <text class="s" x="845" y="334" text-anchor="middle">datos en vivo</text>
+  <rect class="p" x="1012" y="196" width="36" height="48" rx="18" />
+  <text class="n" x="1030" y="172" text-anchor="middle">API</text>
+  <circle class="p" cx="1150" cy="220" r="9" />
+  <text class="n" x="1162" y="190" text-anchor="end">Panel web</text>
+</svg>
+
+<svg class="tall" viewBox="0 0 360 520" role="img" aria-labelledby="mapa-movil">
+  <title id="mapa-movil">Mapa del sistema: cinco nodos, servidor central, InfluxDB, API y panel web.</title>
+  <path class="v k w" d="M166 272L110 328V368L166 424" />
+  <path class="v k" d="M180 272V500" />
+  {lineas.map((l) => <path class={`v ${l.color}`} d={l.movil} />)}
+  {lineas.map((l) => (
+    <Fragment>
+      <circle class="p" cx={l.x} cy="60" r="9" />
+      <text class="n" x={l.x} y="40" text-anchor="middle">{l.nodo}</text>
+    </Fragment>
+  ))}
+  <text class="s" x="180" y="15" text-anchor="middle">Nodos</text>
+  <rect class="p" x="140" y="236" width="80" height="36" rx="18" />
+  <text class="n" x="234" y="261">Servidor</text>
+  <circle class="p" cx="180" cy="344" r="9" />
+  <text class="n" x="204" y="351">InfluxDB</text>
+  <text class="s" x="96" y="353" text-anchor="end">en vivo</text>
+  <rect class="p" x="156" y="410" width="48" height="36" rx="18" />
+  <text class="n" x="218" y="435">API</text>
+  <circle class="p" cx="180" cy="500" r="9" />
+  <text class="n" x="204" y="507">Panel web</text>
+</svg>
