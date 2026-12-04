@@ -1,0 +1,75 @@
+/* VOICE académica y clara
+   IDEA un mapa de metro: cinco líneas que confluyen en una estación central
+   PICTURE el mapa del sistema, a todo el ancho
+   COLOUR blanco, negro y los colores de línea rojo, azul, ámbar y verde
+   TYPE Figtree 800 y Figtree
+   LAYOUT título arriba y mapa debajo; en el móvil el mapa es vertical */
+@font-face{font-family:Figtree;src:url(@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light dark;--bg:#fff;--ink:#101114;--soft:#f0f1f3;--mute:#4d515a;--a:#e6261f;--b:#0a5cff;--c:#ffb400;--d:#00a05a;--e:#8a3ffc}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1116;--ink:#f3f4f6;--soft:#191e26;--mute:#b3b9c4;--a:#ff5048;--b:#4d8bff;--c:#ffc233;--d:#22c07a;--e:#ac7bff}}
+*,::before,::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{-webkit-user-select:none;user-select:none;margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(2rem,1.2rem + 3vw,4.5rem) max(5vw,1rem,(100vw - 77rem)/2)}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(2.1rem,1.4rem + 3vw,3.6rem);font-weight:800;max-width:17ch}
+h2{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.25rem);font-weight:800;margin-bottom:1.5rem}
+h3{font-size:1.25rem;font-weight:700;margin-bottom:.5rem}
+p{margin:0 0 1rem;max-width:62ch;text-wrap:pretty}
+a{color:inherit;-webkit-user-drag:none}
+:focus-visible{outline:3px solid var(--b);outline-offset:3px;border-radius:4px}
+.salto{position:absolute;left:1rem;top:-5rem;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:1}
+.salto:focus{top:1rem}
+.barra{display:flex;flex-wrap:wrap;gap:.25rem 2rem;justify-content:space-between;align-items:center;padding-block:1rem}
+.marca{font-weight:800;font-size:1.15rem;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:0 1.5rem}
+nav a{padding-block:.6rem;text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:.3em}
+.inicio{padding-top:clamp(1rem,2vw,2rem)}
+.titulo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:1rem 3rem;align-items:end}
+.titulo p{margin:0;font-size:1.15rem}
+.mapa{margin-top:clamp(1.5rem,3vw,2.5rem)}
+.mapa svg{display:block;width:100%;height:auto}
+.mapa .tall{display:none}
+.v{fill:none;stroke-width:9;stroke-linejoin:round;stroke-linecap:round}
+.v.a{stroke:var(--a)}.v.b{stroke:var(--b)}.v.c{stroke:var(--c)}.v.d{stroke:var(--d)}.v.e{stroke:var(--e)}.v.k{stroke:var(--ink)}
+.v.w{stroke-width:5;stroke-dasharray:1 11}
+.p{fill:var(--bg);stroke:var(--ink);stroke-width:5}
+text{fill:var(--ink);font-family:inherit}
+.n{font-size:20px;font-weight:700}
+.s{font-size:17px;fill:var(--mute)}
+.t{fill:#fff;stroke:#101114;stroke-width:2;offset-rotate:0deg;animation:viaje 5s linear infinite}
+.ta{offset-path:path("M40 70H474L600 196H650")}
+.tb{offset-path:path("M40 145H537L600 208H650");animation-delay:-1s}
+.tc{offset-path:path("M40 220H600H650");animation-delay:-2s}
+.td{offset-path:path("M40 295H537L600 232H650");animation-delay:-3s}
+.te{offset-path:path("M40 370H474L600 244H650");animation-delay:-4s}
+@keyframes viaje{from{offset-distance:2%}to{offset-distance:100%}}
+.paradas{list-style:none;margin:0 0 2rem;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.paradas li{position:relative;padding:2.75rem 1.5rem 0 0}
+.paradas li::before{content:"";position:absolute;left:0;right:0;top:.6rem;height:9px;background:var(--l)}
+.paradas li::after{content:"";position:absolute;left:0;top:0;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--bg);border:5px solid var(--ink)}
+.paradas .a{--l:var(--a)}.paradas .b{--l:var(--b)}.paradas .c{--l:var(--c)}.paradas .d{--l:var(--d)}
+.paradas p{margin:0}
+.nota{color:var(--mute)}
+.fondo{background:var(--soft)}
+.grupos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 3rem}
+.grupos ul{list-style:none;margin:0 0 1rem;padding:0}
+.grupos li{padding:.55rem 0;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent)}
+.metas{margin:1.5rem 0 0}
+.metas div{display:flex;justify-content:space-between;align-items:baseline;gap:1.5rem;padding:.8rem 0;border-top:2px solid var(--ink)}
+.metas dt{font-size:1.15rem}
+.metas dd{flex:none;margin:0;font-weight:800;font-size:clamp(1.6rem,1.2rem + 1.4vw,2.25rem);white-space:nowrap;letter-spacing:-.02em}
+.cierre{background:#0a5cff;color:#fff;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem 3rem}
+.cierre h2{margin-bottom:1rem}
+.autores{list-style:none;margin:0 0 1rem;padding:0}
+.autores a{display:inline-block;padding-block:.4rem;font-size:1.25rem;font-weight:700;text-decoration:none}
+.autores a:hover,.autores a:focus-visible{text-decoration:underline 3px;text-underline-offset:.25em}
+.autores svg{width:.8em;height:.8em;margin-left:.35em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.cierre :focus-visible{outline-color:#fff}
+.pie{padding-block:1.5rem;color:var(--mute);font-size:.95rem}
+.pie p{margin:0}
+@media(max-width:900px){.paradas{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2rem}}
+@media(max-width:700px){.titulo,.grupos,.cierre{grid-template-columns:minmax(0,1fr)}.mapa .wide{display:none}.mapa .tall{display:block;max-width:25rem;margin-inline:auto}}
+@media(max-width:520px){nav{gap:0 1rem;font-size:.95rem}.paradas{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.t{display:none}}

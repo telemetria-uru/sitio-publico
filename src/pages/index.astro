@@ -1,0 +1,125 @@
+---
+import Mapa from '../components/Mapa.astro'
+import fuente from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url'
+import '../styles/global.css'
+
+const paradas = [
+  { linea: 'a', titulo: 'El agente mide', texto: 'Lee los recursos del nodo, los principales cada segundo, y observa las peticiones HTTP/1.1 y gRPC que pasan por su red. No modifica el servicio ni se pone en medio del tráfico.' },
+  { linea: 'b', titulo: 'Viaja en lotes', texto: 'Cada cinco segundos envía las muestras por gRPC, en formato binario. Si se pierde la conexión, las conserva y las reenvía al recuperarla.' },
+  { linea: 'c', titulo: 'El servidor reúne', texto: 'Calcula percentiles y tasas, y vigila los latidos de cada nodo. Si faltan tres seguidos, lo marca como inactivo.' },
+  { linea: 'd', titulo: 'El panel muestra', texto: 'El historial sale de InfluxDB, una base de datos de series temporales. Los datos en vivo llegan directo, sin esperar a que se guarden.' },
+]
+
+const grupos = [
+  {
+    titulo: 'Recursos del nodo',
+    variables: ['Uso de CPU', 'Carga promedio', 'Memoria RAM', 'Memoria swap', 'Almacenamiento'],
+  },
+  {
+    titulo: 'Red y peticiones',
+    variables: ['Latencia (p50, p95 y p99)', 'Peticiones por segundo', 'Tráfico de red', 'Utilización del ancho de banda', 'Tasa de errores', 'Estado del nodo'],
+  },
+  {
+    titulo: 'Costo de medir',
+    variables: ['CPU del agente', 'RAM del agente', 'Ancho de banda de la telemetría'],
+    nota: 'Toda medición altera un poco lo que mide. Por eso el sistema también se mide a sí mismo.',
+  },
+]
+
+const autores = [
+  ['Andrés Eduardo Arrias Villalobos', 'andresarrias.me'],
+  ['Marcelo Ramón Perozo Cervantes', 'marcelopcx.me'],
+]
+
+// Metas de la Tabla 4.2 del documento. No son resultados.
+const metas = [
+  ['CPU del agente', '< 2 %'],
+  ['RAM del agente', '< 50 MB'],
+  ['Ancho de banda, sobre 1 Gbps de referencia', '< 1 %'],
+  ['Error frente a una herramienta de referencia', '< 5 %'],
+  ['Tiempo para detectar un nodo caído', '≤ 15 s'],
+]
+---
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="color-scheme" content="light dark">
+<title>Telemetría URU</title>
+<meta name="description" content="Trabajo especial de grado de la Universidad Rafael Urdaneta: un sistema distribuido que mide el rendimiento de varios servidores con un agente ligero.">
+<meta property="og:title" content="Telemetría URU">
+<meta property="og:description" content="Sistema distribuido para el monitoreo y análisis de métricas de rendimiento en entornos cliente-servidor.">
+<meta property="og:url" content="https://telemetria-uru.tech/">
+<meta property="og:locale" content="es_VE">
+<link rel="canonical" href="https://telemetria-uru.tech/">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="preload" href={fuente} as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<a class="salto" href="#contenido">Ir al contenido</a>
+<header class="band barra">
+  <a class="marca" href="/">Telemetría URU</a>
+  <nav aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#metricas">Métricas</a><a href="#metas">Metas</a><a href="#autores">Autores</a></nav>
+</header>
+<main id="contenido">
+<section class="band inicio">
+  <div class="titulo">
+    <h1>Medir varios servidores sin frenarlos</h1>
+    <p>Trabajo especial de grado de Ingeniería en Computación. Un agente ligero observa cada nodo y un servidor central reúne, guarda y muestra lo que mide.</p>
+  </div>
+  <div class="mapa"><Mapa /></div>
+</section>
+
+<section class="band" id="como">
+  <h2>El recorrido de una métrica</h2>
+  <ol class="paradas">
+    {paradas.map((p) => <li class={p.linea}><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}
+  </ol>
+  <p class="nota">El agente y el servidor están escritos en Rust; el panel, en React y TypeScript.</p>
+</section>
+
+<section class="band fondo" id="metricas">
+  <h2>Catorce variables en tres grupos</h2>
+  <div class="grupos">
+    {grupos.map((g) => (
+      <div>
+        <h3>{g.titulo}</h3>
+        <ul>{g.variables.map((v) => <li>{v}</li>)}</ul>
+        {g.nota && <p>{g.nota}</p>}
+      </div>
+    ))}
+  </div>
+</section>
+
+<section class="band" id="metas">
+  <h2>Las metas que debe cumplir</h2>
+  <p class="nota">Son objetivos de diseño. La evaluación en laboratorio está pendiente y sus resultados se publicarán aquí.</p>
+  <dl class="metas">
+    {metas.map(([nombre, valor]) => <div><dt>{nombre}</dt><dd>{valor}</dd></div>)}
+  </dl>
+</section>
+
+<section class="band cierre" id="autores">
+  <div>
+    <h2>Autores</h2>
+    <ul class="autores">
+      {autores.map(([nombre, sitio]) => (
+        <li>
+          <a href={`https://${sitio}`} title={sitio}>{nombre}<svg viewBox="0 0 16 16" role="img" aria-label=" (sitio web personal)"><path d="M4 12 12 4M5.5 4H12v6.5" /></svg></a>
+        </li>
+      ))}
+    </ul>
+    <p>Tutor: Ing. Rafael Andrés Mata Ramos</p>
+  </div>
+  <div>
+    <h2>El trabajo</h2>
+    <p>«Sistema distribuido para el monitoreo y análisis de métricas de rendimiento en entornos cliente-servidor»</p>
+    <p>Universidad Rafael Urdaneta, Facultad de Ingeniería, Escuela de Ingeniería en Computación. Maracaibo, Venezuela, 2026.</p>
+  </div>
+</section>
+</main>
+<footer class="band pie"><p>Sitio de los autores del trabajo; no es una página oficial de la universidad. No usa cookies ni rastreadores.</p></footer>
+</body>
+</html>

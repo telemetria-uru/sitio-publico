@@ -1,0 +1,9 @@
+{
+  // Solo archivos estáticos: sin código de servidor y sin AWS.
+  "name": "telemetria-uru",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "telemetria-uru.tech", "custom_domain": true }]
+}
