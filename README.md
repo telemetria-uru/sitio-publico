@@ -10,16 +10,11 @@
   <a href="https://telemetria-uru.tech">telemetria-uru.tech</a>
 </p>
 
-Sitio estático en **Astro** que presenta el proyecto, su arquitectura en forma de mapa de metro y los objetivos de rendimiento del trabajo especial de grado. Se sirve directamente desde **Cloudflare Workers Assets**, sin servidor ni consumo de AWS.
+Sitio estático en **Astro** que presenta el proyecto, su arquitectura en forma de mapa de metro y los objetivos de rendimiento del trabajo especial de grado.
 
 > **Trabajo Especial de Grado**, Universidad Rafael Urdaneta. Esta página es la vitrina pública del sistema; el tablero y la aplicación observada viven en los otros repositorios de la organización.
 
-## Características
-
-- **Mapa de metro en SVG y CSS**: las cinco líneas de los nodos confluyen en el servidor central con animación ligera y soporte para `prefers-reduced-motion`.
-- **Cero servidor**: Astro compila archivos estáticos en `dist/` y Cloudflare los sirve desde el borde.
-- **Claro y oscuro automático**: responde a `prefers-color-scheme` usando la paleta oficial de Telemetría URU.
-- **Tipografía local**: incluye `Figtree` mediante `@fontsource-variable/figtree`, sin peticiones a fuentes externas.
+![Vista del landing de telemetria-uru.tech](docs/img/landing.png)
 
 ## Inicio rápido
 
