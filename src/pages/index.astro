@@ -31,13 +31,13 @@ const autores = [
   ['Marcelo Ramón Perozo Cervantes', 'marcelopcx.me'],
 ]
 
-// Metas de la Tabla 4.2 del documento. No son resultados.
+// Resultados de laboratorio (Tabla 4.15, v1.0.0) frente a las metas de la Tabla 4.2.
 const metas = [
-  ['CPU del agente', '< 2 %'],
-  ['RAM del agente', '< 50 MB'],
-  ['Ancho de banda, sobre 1 Gbps de referencia', '< 1 %'],
-  ['Error frente a una herramienta de referencia', '< 5 %'],
-  ['Tiempo para detectar un nodo caído', '≤ 15 s'],
+  ['CPU del agente (meta < 2 %)', '0,04 – 0,32 %'],
+  ['RAM del agente (meta < 50 MB)', '2,84 – 3,35 MiB'],
+  ['Ancho de banda de telemetría (meta < 1 % de 1 Gbps)', '0,84 – 2,32 kbps'],
+  ['Error relativo medio frente a sar (meta < 5 %)', '0,001 – 2,26 %'],
+  ['Detección de nodo inactivo (meta ≤ 15 s)', '11,01 s'],
 ]
 ---
 
@@ -61,7 +61,7 @@ const metas = [
 <a class="salto" href="#contenido">Ir al contenido</a>
 <header class="band barra">
   <a class="marca" href="/">Telemetría URU</a>
-  <nav aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#metricas">Métricas</a><a href="#metas">Metas</a><a href="#autores">Autores</a><a href="https://github.com/telemetria-uru/sistema-telemetria" target="_blank" rel="noopener">Repositorio</a></nav>
+  <nav aria-label="Secciones"><a href="#como">Cómo funciona</a><a href="#metricas">Métricas</a><a href="#metas">Resultados</a><a href="#autores">Autores</a><a href="https://github.com/telemetria-uru/sistema-telemetria" target="_blank" rel="noopener">Repositorio</a></nav>
 </header>
 <main id="contenido">
 <section class="band inicio">
@@ -94,8 +94,8 @@ const metas = [
 </section>
 
 <section class="band" id="metas">
-  <h2>Las metas que debe cumplir</h2>
-  <p class="nota">Son objetivos de diseño. La evaluación en laboratorio está pendiente y sus resultados se publicarán aquí.</p>
+  <h2>Resultados en laboratorio</h2>
+  <p class="nota">Medidos con la versión <a href="https://github.com/telemetria-uru/sistema-telemetria/releases/tag/v1.0.0" target="_blank" rel="noopener">v1.0.0</a> sobre cinco nodos Linux en AWS durante 30 min bajo carga constante (93 906 operaciones a 48,9 req/s).</p>
   <dl class="metas">
     {metas.map(([nombre, valor]) => <div><dt>{nombre}</dt><dd>{valor}</dd></div>)}
   </dl>
